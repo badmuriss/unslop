@@ -1,0 +1,130 @@
+{
+  "set": "detectrlx_zero_width_insertion_test",
+  "label": "DetectRL-X PT, zero-width insertion (test)",
+  "n_human": 3000,
+  "n_ai": 3000,
+  "auc": {
+    "gate_score": 0.9997,
+    "failed_checks": 0.9493,
+    "inv_burstiness": 0.7453,
+    "dashes_per_100w": 0.5549,
+    "p6_unicode": 0.9962
+  },
+  "pairwise_accuracy": 0.9997,
+  "fail_rate": {
+    "human": 0.4067,
+    "ai": 1.0
+  },
+  "auc_by_model": {
+    "gemini-2.5-flash": 0.9997,
+    "deepseek-v3": 0.9997,
+    "gpt-4o": 0.9997,
+    "qwen-max": 0.9997
+  },
+  "rule_prevalence": {
+    "invisible_unicode": {
+      "human": 0.0717,
+      "ai": 1.0
+    },
+    "crutch": {
+      "human": 0.296,
+      "ai": 0.7707
+    },
+    "gerund_tail": {
+      "human": 0.0363,
+      "ai": 0.431
+    },
+    "neg_parallel": {
+      "human": 0.0307,
+      "ai": 0.2473
+    },
+    "low_burstiness": {
+      "human": 0.03,
+      "ai": 0.1943
+    },
+    "travessao": {
+      "human": 0.2417,
+      "ai": 0.3703
+    },
+    "inflated": {
+      "human": 0.0117,
+      "ai": 0.082
+    },
+    "copula_avoidance": {
+      "human": 0.0097,
+      "ai": 0.044
+    },
+    "generic_closing": {
+      "human": 0.0,
+      "ai": 0.0113
+    },
+    "reveal_colon": {
+      "human": 0.002,
+      "ai": 0.013
+    },
+    "vague_attribution": {
+      "human": 0.0053,
+      "ai": 0.013
+    },
+    "ceremonial_opening": {
+      "human": 0.0007,
+      "ai": 0.0033
+    },
+    "closing_question": {
+      "human": 0.0073,
+      "ai": 0.0087
+    },
+    "adjective_triad": {
+      "human": 0.0027,
+      "ai": 0.004
+    },
+    "emoji_bullet": {
+      "human": 0.0,
+      "ai": 0.0007
+    },
+    "empty_cliche": {
+      "human": 0.0007,
+      "ai": 0.0007
+    },
+    "homoglyph": {
+      "human": 0.0007,
+      "ai": 0.0
+    },
+    "corporate_translation": {
+      "human": 0.001,
+      "ai": 0.0003
+    },
+    "hedge": {
+      "human": 0.0013,
+      "ai": 0.0003
+    },
+    "self_answered_question": {
+      "human": 0.0117,
+      "ai": 0.0107
+    },
+    "dictionary_opening": {
+      "human": 0.0027,
+      "ai": 0.001
+    },
+    "mixed_quotes": {
+      "human": 0.0233,
+      "ai": 0.0207
+    },
+    "callcenter_gerund": {
+      "human": 0.003,
+      "ai": 0.0003
+    },
+    "bureaucratic_passive": {
+      "human": 0.0217,
+      "ai": 0.008
+    },
+    "short_run": {
+      "human": 0.069,
+      "ai": 0.0183
+    },
+    "redundant_explainer": {
+      "human": 0.0747,
+      "ai": 0.0147
+    }
+  }
+}

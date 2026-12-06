@@ -1,0 +1,124 @@
+{
+  "set": "iberaut_pt_test",
+  "label": "IberAuTexTification PT (subtask 1 test)",
+  "n_human": 1500,
+  "n_ai": 1500,
+  "auc": {
+    "gate_score": 0.5741,
+    "failed_checks": 0.5377,
+    "inv_burstiness": 0.5123,
+    "dashes_per_100w": 0.5007,
+    "p6_unicode": 0.5003
+  },
+  "pairwise_accuracy": null,
+  "fail_rate": {
+    "human": 0.0713,
+    "ai": 0.1467
+  },
+  "auc_by_model": {
+    "E": 0.5629,
+    "D": 0.6162,
+    "B": 0.526,
+    "A": 0.6551,
+    "C": 0.4955,
+    "F": 0.6046
+  },
+  "rule_prevalence": {
+    "crutch": {
+      "human": 0.1067,
+      "ai": 0.2113
+    },
+    "dictionary_opening": {
+      "human": 0.004,
+      "ai": 0.0227
+    },
+    "neg_parallel": {
+      "human": 0.0033,
+      "ai": 0.018
+    },
+    "ceremonial_opening": {
+      "human": 0.0053,
+      "ai": 0.016
+    },
+    "chat_artifact": {
+      "human": 0.0013,
+      "ai": 0.0113
+    },
+    "redundant_explainer": {
+      "human": 0.0167,
+      "ai": 0.0233
+    },
+    "chat_opener": {
+      "human": 0.012,
+      "ai": 0.018
+    },
+    "emoji_bullet": {
+      "human": 0.0,
+      "ai": 0.0027
+    },
+    "closing_question": {
+      "human": 0.0,
+      "ai": 0.002
+    },
+    "adjective_triad": {
+      "human": 0.0,
+      "ai": 0.0013
+    },
+    "travessao": {
+      "human": 0.0007,
+      "ai": 0.002
+    },
+    "invisible_unicode": {
+      "human": 0.004,
+      "ai": 0.0047
+    },
+    "callcenter_gerund": {
+      "human": 0.002,
+      "ai": 0.002
+    },
+    "chat_here_is": {
+      "human": 0.0007,
+      "ai": 0.0007
+    },
+    "gerund_tail": {
+      "human": 0.0093,
+      "ai": 0.0093
+    },
+    "hedge": {
+      "human": 0.0013,
+      "ai": 0.0013
+    },
+    "inflated": {
+      "human": 0.004,
+      "ai": 0.004
+    },
+    "low_burstiness": {
+      "human": 0.0013,
+      "ai": 0.0013
+    },
+    "empty_cliche": {
+      "human": 0.0007,
+      "ai": 0.0
+    },
+    "bureaucratic_passive": {
+      "human": 0.002,
+      "ai": 0.0013
+    },
+    "copula_avoidance": {
+      "human": 0.0047,
+      "ai": 0.004
+    },
+    "short_run": {
+      "human": 0.002,
+      "ai": 0.0
+    },
+    "vague_attribution": {
+      "human": 0.0027,
+      "ai": 0.0007
+    },
+    "bold_spam": {
+      "human": 0.0233,
+      "ai": 0.0053
+    }
+  }
+}

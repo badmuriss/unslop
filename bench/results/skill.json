@@ -1,0 +1,309 @@
+{
+  "conditions": {
+    "human": {
+      "n": 98,
+      "gate_pass": 0.6327,
+      "failed_checks": 0.4286,
+      "marks_per_100w": 2.2024,
+      "burstiness_cv": 0.5715,
+      "words": 295.0,
+      "desklib-v1.01": 0.1105,
+      "desklib-v1.01@0.5": 0.0204,
+      "fakespot-roberta": 0.1111,
+      "fakespot-roberta@0.5": 0.0714,
+      "hello-simpleai-roberta": 0.0005,
+      "hello-simpleai-roberta@0.5": 0,
+      "aicodexlab-modernbert": 0.0007,
+      "aicodexlab-modernbert@0.5": 0,
+      "oxidane-tmr": 0.0802,
+      "oxidane-tmr@0.5": 0.051,
+      "binoculars-qwen2.5-1.5b": -0.9995,
+      "judge-pt": 0.0001,
+      "judge-pt@0.5": 0,
+      "check_fail_rate": {
+        "P1": 0.163,
+        "P2": 0.02,
+        "P5": 0.061,
+        "P8": 0.02,
+        "U4": 0.01,
+        "U6": 0.092,
+        "U7": 0.061
+      }
+    },
+    "original": {
+      "n": 98,
+      "gate_pass": 0.5102,
+      "failed_checks": 0.8265,
+      "marks_per_100w": 2.5601,
+      "burstiness_cv": 0.4058,
+      "words": 297.0,
+      "desklib-v1.01": 0.4417,
+      "desklib-v1.01@0.5": 0.3776,
+      "fakespot-roberta": 0.4301,
+      "fakespot-roberta@0.5": 0.3673,
+      "hello-simpleai-roberta": 0.0006,
+      "hello-simpleai-roberta@0.5": 0,
+      "aicodexlab-modernbert": 0.0015,
+      "aicodexlab-modernbert@0.5": 0,
+      "oxidane-tmr": 0.6119,
+      "oxidane-tmr@0.5": 0.6122,
+      "binoculars-qwen2.5-1.5b": -0.9671,
+      "judge-pt": 0.6572,
+      "judge-pt@0.5": 0.6531,
+      "check_fail_rate": {
+        "P1": 0.163,
+        "P3": 0.02,
+        "P4": 0.01,
+        "P5": 0.173,
+        "P8": 0.153,
+        "U6": 0.214,
+        "U7": 0.092
+      }
+    },
+    "claude·naive": {
+      "n": 98,
+      "gate_pass": 0.5816,
+      "failed_checks": 0.449,
+      "marks_per_100w": 0.7943,
+      "burstiness_cv": 0.4098,
+      "words": 305.0,
+      "new_facts": 0.051,
+      "new_facts_texts": 0.0408,
+      "nums_lost": 0.0206,
+      "len_ratio": 1.0168,
+      "seconds": 10.0,
+      "ran_gate": 0,
+      "ran_gate_n": 74,
+      "desklib-v1.01": 0.2709,
+      "desklib-v1.01@0.5": 0.2143,
+      "fakespot-roberta": 0.2066,
+      "fakespot-roberta@0.5": 0.1122,
+      "hello-simpleai-roberta": 0.0005,
+      "hello-simpleai-roberta@0.5": 0,
+      "aicodexlab-modernbert": 0.0014,
+      "aicodexlab-modernbert@0.5": 0,
+      "oxidane-tmr": 0.944,
+      "oxidane-tmr@0.5": 0.9694,
+      "binoculars-qwen2.5-1.5b": -0.9605,
+      "judge-pt": 0.3599,
+      "judge-pt@0.5": 0.3673,
+      "check_fail_rate": {
+        "P1": 0.02,
+        "P3": 0.01,
+        "P4": 0.01,
+        "P5": 0.061,
+        "U5": 0.01,
+        "U6": 0.276,
+        "U7": 0.061
+      }
+    },
+    "claude·unslop": {
+      "n": 98,
+      "gate_pass": 0.9796,
+      "failed_checks": 0.0306,
+      "marks_per_100w": 0.187,
+      "burstiness_cv": 0.4313,
+      "words": 274.0,
+      "new_facts": 0,
+      "new_facts_texts": 0,
+      "nums_lost": 0.0224,
+      "len_ratio": 0.9164,
+      "seconds": 18.3,
+      "ran_gate": 1,
+      "ran_gate_n": 76,
+      "desklib-v1.01": 0.3281,
+      "desklib-v1.01@0.5": 0.2857,
+      "fakespot-roberta": 0.2372,
+      "fakespot-roberta@0.5": 0.1429,
+      "hello-simpleai-roberta": 0.0006,
+      "hello-simpleai-roberta@0.5": 0,
+      "aicodexlab-modernbert": 0.0018,
+      "aicodexlab-modernbert@0.5": 0,
+      "oxidane-tmr": 0.9724,
+      "oxidane-tmr@0.5": 1,
+      "binoculars-qwen2.5-1.5b": -0.9735,
+      "judge-pt": 0.4168,
+      "judge-pt@0.5": 0.4286,
+      "check_fail_rate": {
+        "P4": 0.01,
+        "P5": 0.01,
+        "U6": 0.01
+      }
+    },
+    "codex·naive": {
+      "n": 98,
+      "gate_pass": 0.7143,
+      "failed_checks": 0.2959,
+      "marks_per_100w": 0.4407,
+      "burstiness_cv": 0.3929,
+      "words": 290.0,
+      "new_facts": 0.0204,
+      "new_facts_texts": 0.0204,
+      "nums_lost": 0.0265,
+      "len_ratio": 0.9624,
+      "seconds": 23.4,
+      "ran_gate": 0,
+      "ran_gate_n": 76,
+      "desklib-v1.01": 0.4132,
+      "desklib-v1.01@0.5": 0.4082,
+      "fakespot-roberta": 0.2122,
+      "fakespot-roberta@0.5": 0.1327,
+      "hello-simpleai-roberta": 0.0006,
+      "hello-simpleai-roberta@0.5": 0,
+      "aicodexlab-modernbert": 0.0023,
+      "aicodexlab-modernbert@0.5": 0,
+      "oxidane-tmr": 0.9731,
+      "oxidane-tmr@0.5": 1,
+      "binoculars-qwen2.5-1.5b": -0.9512,
+      "judge-pt": 0.3444,
+      "judge-pt@0.5": 0.3469,
+      "check_fail_rate": {
+        "P4": 0.01,
+        "P5": 0.041,
+        "P8": 0.01,
+        "U5": 0.02,
+        "U6": 0.214
+      }
+    },
+    "codex·unslop": {
+      "n": 98,
+      "gate_pass": 0.9694,
+      "failed_checks": 0.0306,
+      "marks_per_100w": 0.1175,
+      "burstiness_cv": 0.4084,
+      "words": 265.0,
+      "new_facts": 0,
+      "new_facts_texts": 0,
+      "nums_lost": 0.0398,
+      "len_ratio": 0.8694,
+      "seconds": 25.2,
+      "ran_gate": 1,
+      "ran_gate_n": 77,
+      "desklib-v1.01": 0.3304,
+      "desklib-v1.01@0.5": 0.2857,
+      "fakespot-roberta": 0.2668,
+      "fakespot-roberta@0.5": 0.1837,
+      "hello-simpleai-roberta": 0.0009,
+      "hello-simpleai-roberta@0.5": 0,
+      "aicodexlab-modernbert": 0.0019,
+      "aicodexlab-modernbert@0.5": 0,
+      "oxidane-tmr": 0.9737,
+      "oxidane-tmr@0.5": 1,
+      "binoculars-qwen2.5-1.5b": -0.9609,
+      "judge-pt": 0.0649,
+      "judge-pt@0.5": 0.0612,
+      "check_fail_rate": {
+        "U6": 0.031
+      }
+    }
+  },
+  "unslop_vs_naive": {
+    "claude:failed": {
+      "unslop_better": 39,
+      "naive_better": 1,
+      "tie": 58,
+      "wilcoxon_p": 3.816671472779433e-09
+    },
+    "claude:desklib-v1.01": {
+      "unslop_better": 41,
+      "naive_better": 54,
+      "tie": 3,
+      "wilcoxon_p": 0.06086305680375028
+    },
+    "claude:fakespot-roberta": {
+      "unslop_better": 41,
+      "naive_better": 57,
+      "tie": 0,
+      "wilcoxon_p": 0.1467534709025923
+    },
+    "claude:hello-simpleai-roberta": {
+      "unslop_better": 43,
+      "naive_better": 50,
+      "tie": 5,
+      "wilcoxon_p": 0.16896033645668052
+    },
+    "claude:aicodexlab-modernbert": {
+      "unslop_better": 33,
+      "naive_better": 65,
+      "tie": 0,
+      "wilcoxon_p": 0.002656195824124014
+    },
+    "claude:oxidane-tmr": {
+      "unslop_better": 42,
+      "naive_better": 54,
+      "tie": 2,
+      "wilcoxon_p": 0.38146064885212516
+    },
+    "claude:binoculars-qwen2.5-1.5b": {
+      "unslop_better": 67,
+      "naive_better": 31,
+      "tie": 0,
+      "wilcoxon_p": 6.856570048622595e-05
+    },
+    "claude:judge-pt": {
+      "unslop_better": 31,
+      "naive_better": 60,
+      "tie": 7,
+      "wilcoxon_p": 0.00904742665621627
+    },
+    "codex:failed": {
+      "unslop_better": 26,
+      "naive_better": 1,
+      "tie": 71,
+      "wilcoxon_p": 2.0652857961262144e-06
+    },
+    "codex:desklib-v1.01": {
+      "unslop_better": 61,
+      "naive_better": 37,
+      "tie": 0,
+      "wilcoxon_p": 0.005204269954359709
+    },
+    "codex:fakespot-roberta": {
+      "unslop_better": 39,
+      "naive_better": 59,
+      "tie": 0,
+      "wilcoxon_p": 0.04470322018205074
+    },
+    "codex:hello-simpleai-roberta": {
+      "unslop_better": 27,
+      "naive_better": 64,
+      "tie": 7,
+      "wilcoxon_p": 7.295267009411746e-07
+    },
+    "codex:aicodexlab-modernbert": {
+      "unslop_better": 53,
+      "naive_better": 45,
+      "tie": 0,
+      "wilcoxon_p": 0.4069921974105962
+    },
+    "codex:oxidane-tmr": {
+      "unslop_better": 44,
+      "naive_better": 52,
+      "tie": 2,
+      "wilcoxon_p": 0.26036467779803996
+    },
+    "codex:binoculars-qwen2.5-1.5b": {
+      "unslop_better": 61,
+      "naive_better": 37,
+      "tie": 0,
+      "wilcoxon_p": 0.008248216367837072
+    },
+    "codex:judge-pt": {
+      "unslop_better": 74,
+      "naive_better": 21,
+      "tie": 3,
+      "wilcoxon_p": 4.065030835094017e-08
+    }
+  },
+  "detectors": [
+    "desklib-v1.01",
+    "fakespot-roberta",
+    "hello-simpleai-roberta",
+    "aicodexlab-modernbert",
+    "oxidane-tmr",
+    "binoculars-qwen2.5-1.5b",
+    "judge-pt"
+  ],
+  "n_inputs": 98,
+  "n_rewrites": 392
+}

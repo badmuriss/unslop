@@ -1,0 +1,136 @@
+{
+  "detectrlx_general_test": {
+    "desklib-v1.01": {
+      "auc": 0.8655,
+      "human_flagged_at_0.5": 0.06,
+      "ai_flagged_at_0.5": 0.656
+    },
+    "fakespot-roberta": {
+      "auc": 0.9204,
+      "human_flagged_at_0.5": 0.078,
+      "ai_flagged_at_0.5": 0.7513
+    },
+    "hello-simpleai-roberta": {
+      "auc": 0.5589,
+      "human_flagged_at_0.5": 0.0003,
+      "ai_flagged_at_0.5": 0.0
+    },
+    "aicodexlab-modernbert": {
+      "auc": 0.6403,
+      "human_flagged_at_0.5": 0.0,
+      "ai_flagged_at_0.5": 0.0
+    },
+    "oxidane-tmr": {
+      "auc": 0.4923,
+      "human_flagged_at_0.5": 0.0363,
+      "ai_flagged_at_0.5": 0.0037
+    },
+    "binoculars-qwen2.5-1.5b": {
+      "auc": 0.71,
+      "human_flagged_at_0.5": null,
+      "ai_flagged_at_0.5": null
+    },
+    "judge-pt": {
+      "auc": 0.9998,
+      "human_flagged_at_0.5": 0.0093,
+      "ai_flagged_at_0.5": 0.9993
+    },
+    "openai-roberta-base": {
+      "auc": 0.5999,
+      "human_flagged_at_0.5": 0.0007,
+      "ai_flagged_at_0.5": 0.0
+    },
+    "openai-roberta-large": {
+      "auc": 0.5251,
+      "human_flagged_at_0.5": 0.0007,
+      "ai_flagged_at_0.5": 0.0
+    },
+    "tropa-mini": {
+      "auc": 0.978,
+      "human_flagged_at_0.5": 0.008,
+      "ai_flagged_at_0.5": 0.8137
+    },
+    "vanguard-modernbert": {
+      "auc": 0.9705,
+      "human_flagged_at_0.5": 0.773,
+      "ai_flagged_at_0.5": 0.9987
+    },
+    "e5-small-lora": {
+      "auc": 0.4406,
+      "human_flagged_at_0.5": 0.166,
+      "ai_flagged_at_0.5": 0.0797
+    },
+    "tabularis-modernbert": {
+      "auc": 0.915,
+      "human_flagged_at_0.5": 0.3157,
+      "ai_flagged_at_0.5": 0.9403
+    }
+  },
+  "iberaut_pt_test": {
+    "desklib-v1.01": {
+      "auc": 0.7846,
+      "human_flagged_at_0.5": 0.3013,
+      "ai_flagged_at_0.5": 0.7493
+    },
+    "fakespot-roberta": {
+      "auc": 0.7044,
+      "human_flagged_at_0.5": 0.46,
+      "ai_flagged_at_0.5": 0.766
+    },
+    "hello-simpleai-roberta": {
+      "auc": 0.5806,
+      "human_flagged_at_0.5": 0.0013,
+      "ai_flagged_at_0.5": 0.0
+    },
+    "aicodexlab-modernbert": {
+      "auc": 0.5853,
+      "human_flagged_at_0.5": 0.0393,
+      "ai_flagged_at_0.5": 0.078
+    },
+    "oxidane-tmr": {
+      "auc": 0.6012,
+      "human_flagged_at_0.5": 0.4227,
+      "ai_flagged_at_0.5": 0.5747
+    },
+    "binoculars-qwen2.5-1.5b": {
+      "auc": 0.7381,
+      "human_flagged_at_0.5": null,
+      "ai_flagged_at_0.5": null
+    },
+    "judge-pt": {
+      "auc": 0.6769,
+      "human_flagged_at_0.5": 0.0047,
+      "ai_flagged_at_0.5": 0.0027
+    },
+    "openai-roberta-base": {
+      "auc": 0.4926,
+      "human_flagged_at_0.5": 0.028,
+      "ai_flagged_at_0.5": 0.0107
+    },
+    "openai-roberta-large": {
+      "auc": 0.512,
+      "human_flagged_at_0.5": 0.002,
+      "ai_flagged_at_0.5": 0.0007
+    },
+    "tropa-mini": {
+      "auc": 0.7644,
+      "human_flagged_at_0.5": 0.1927,
+      "ai_flagged_at_0.5": 0.5087
+    },
+    "vanguard-modernbert": {
+      "auc": 0.6709,
+      "human_flagged_at_0.5": 0.6667,
+      "ai_flagged_at_0.5": 0.804
+    },
+    "e5-small-lora": {
+      "auc": 0.6622,
+      "human_flagged_at_0.5": 0.2227,
+      "ai_flagged_at_0.5": 0.4467
+    },
+    "tabularis-modernbert": {
+      "auc": 0.7161,
+      "human_flagged_at_0.5": 0.9853,
+      "ai_flagged_at_0.5": 0.9987
+    }
+  }
+}
