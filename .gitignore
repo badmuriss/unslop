@@ -1,2 +1,5 @@
 __pycache__/
 *.py[cod]
+space/models/
+space/gate/
+space/data/

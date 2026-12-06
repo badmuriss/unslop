@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>unslop · detector de texto de IA em português</title>
+  <meta name="description" content="Cole um texto e veja o que denuncia a escrita de IA, frase por frase, com nota de estilo e detector neural rodando no seu navegador.">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="preload" href="fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0a0b'/%3E%3Cpath d='M9 10v7a7 7 0 0 0 14 0v-7' fill='none' stroke='%239fcabb' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5 15V6a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-chip" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  </svg>
+
+  <a class="skip" href="#ferramenta" data-i18n="skip">pular para a ferramenta</a>
+
+  <header class="top wrap">
+    <a class="mark" href="#" aria-label="unslop">unslop.</a>
+    <nav class="nav" aria-label="principal">
+      <a href="#ferramenta" data-i18n="nav.tool">verificar</a>
+      <a href="#benchmark" data-i18n="nav.bench">benchmark</a>
+      <a href="#usar" data-i18n="nav.use">usar</a>
+      <a href="https://github.com/badmuriss/unslop" rel="noopener">github<svg class="ic"><use href="#i-arrow"/></svg></a>
+      <div class="lang" role="group" aria-label="idioma da interface">
+        <button type="button" data-lang="pt" aria-pressed="true">pt</button>
+        <button type="button" data-lang="en" aria-pressed="false">en</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="intro wrap">
+      <h1 data-i18n="intro.h1">seu texto tem cara de IA?</h1>
+      <p class="lede" data-i18n="intro.lede">o unslop aponta o que denuncia a escrita de máquina, frase por frase, e dá uma nota de estilo treinada para imitar os detectores mais usados do Hugging Face. tudo roda no seu navegador: o texto que você cola fica aqui.</p>
+    </section>
+
+    <section id="ferramenta" class="tool wrap" aria-label="ferramenta">
+      <div class="pane pane-text">
+        <div class="pane-head">
+          <div class="tabs" role="tablist" aria-label="modo do texto">
+            <button type="button" role="tab" id="tab-edit" aria-selected="true" aria-controls="editor" data-i18n="tab.edit">editar</button>
+            <button type="button" role="tab" id="tab-read" aria-selected="false" aria-controls="reader" disabled data-i18n="tab.read">marcado</button>
+          </div>
+          <span class="count" id="count" aria-live="polite">0 palavras</span>
+        </div>
+        <label class="sr" for="editor" data-i18n="editor.label">texto para verificar</label>
+        <textarea id="editor" spellcheck="false" data-i18n-placeholder="editor.ph" placeholder="cole aqui um texto com 40 palavras ou mais"></textarea>
+        <div id="reader" class="reader" role="tabpanel" aria-labelledby="tab-read" hidden></div>
+        <div class="actions">
+          <button type="button" class="btn primary" id="run" data-i18n="act.run">verificar</button>
+          <label class="select">
+            <span class="sr" data-i18n="act.lang">língua do texto</span>
+            <select id="lang">
+              <option value="auto" data-i18n="lang.auto">detectar</option>
+              <option value="pt">português</option>
+              <option value="en">english</option>
+            </select>
+          </label>
+          <span class="spacer"></span>
+          <button type="button" class="btn ghost" data-sample="ai" data-i18n="act.sampleAi">exemplo com cara de IA</button>
+          <button type="button" class="btn ghost" data-sample="human" data-i18n="act.sampleHuman">exemplo humano</button>
+        </div>
+      </div>
+
+      <aside class="pane pane-result" aria-label="resultado" aria-live="polite">
+        <div id="empty" class="empty">
+          <p data-i18n="empty.p1">cole um texto e aperte verificar.</p>
+          <p class="muted" data-i18n="empty.p2">o gate responde na hora: checagens de estilo com o trecho citado, nota de estilo de IA e o calor de cada parágrafo. o detector neural é opcional e baixa uma vez.</p>
+        </div>
+
+        <div id="result" hidden>
+          <div class="score">
+            <div class="score-num"><span id="score-val">0.00</span><span class="band" id="score-band"></span></div>
+            <div class="score-meta">
+              <span class="label" data-i18n="score.label">nota de estilo de IA</span>
+              <div class="scale" aria-hidden="true">
+                <div class="scale-band" id="scale-mid"></div>
+                <div class="scale-band hi" id="scale-hi"></div>
+                <div class="needle" id="needle"></div>
+              </div>
+              <p class="muted small" id="score-why"></p>
+            </div>
+          </div>
+
+          <p class="verdict" id="verdict"></p>
+
+          <table class="checks" id="checks"><caption class="sr" data-i18n="checks.caption">checagens do gate</caption><tbody></tbody></table>
+
+          <div class="neural">
+            <div class="neural-head">
+              <svg class="ic lg"><use href="#i-chip"/></svg>
+              <div>
+                <p class="neural-title" data-i18n="neural.title">detector neural</p>
+                <p class="muted small" id="neural-note" data-i18n="neural.note">roberta ajustado para português. baixa cerca de 125 MB uma vez e roda no seu computador.</p>
+              </div>
+              <button type="button" class="btn" id="neural-run" data-i18n="neural.run">rodar</button>
+            </div>
+            <div class="progress" id="neural-progress" hidden><div class="bar"></div></div>
+            <p class="neural-out" id="neural-out" hidden></p>
+          </div>
+
+          <div class="heat-switch" id="heat-switch" hidden role="group" aria-label="calor dos parágrafos">
+            <span class="muted small" data-i18n="heat.by">calor dos parágrafos por</span>
+            <button type="button" data-heat="gate" aria-pressed="true" data-i18n="heat.gate">estilo</button>
+            <button type="button" data-heat="neural" aria-pressed="false" data-i18n="heat.neural">detector</button>
+          </div>
+
+          <h2 class="findings-h" data-i18n="findings.h">achados</h2>
+          <ol class="findings" id="findings"></ol>
+          <p class="fine muted small" data-i18n="fine">nota é probabilidade de estilo, não prova de autoria.</p>
+        </div>
+      </aside>
+    </section>
+
+    <section id="benchmark" class="bench wrap">
+      <h2 data-i18n="bench.h">benchmark</h2>
+      <div class="cols">
+        <p data-i18n="bench.p1">os detectores foram treinados com DetectRL-X, posts de blog brasileiros de 2019 e textos de Claude e Codex. os números abaixo vêm de três conjuntos públicos que ficaram fora do treino, da escolha de checkpoint e dos limiares. o protocolo foi escrito antes do primeiro treino.</p>
+        <p class="muted" data-i18n="bench.p2">AUC: 0,5 é chute e 1,0 separa tudo. humanos marcados: parte dos textos humanos acima do limiar fixado na validação (meta de 5%).</p>
+      </div>
+      <div class="table-wrap" id="bench-table"><p class="muted" data-i18n="bench.pending">a avaliação externa ainda não rodou.</p></div>
+      <p class="small"><a href="https://github.com/badmuriss/unslop/blob/main/bench/PROTOCOL.md" data-i18n="bench.protocol">ler o protocolo</a> · <a href="https://github.com/badmuriss/unslop/tree/main/bench" data-i18n="bench.code">código do benchmark</a></p>
+    </section>
+
+    <section id="usar" class="use wrap">
+      <h2 data-i18n="use.h">usar</h2>
+      <div class="use-rows">
+        <div class="use-row">
+          <h3 data-i18n="use.agent.h">no seu agente</h3>
+          <p class="muted" data-i18n="use.agent.p">skill para Claude Code, Codex e outros agentes. escreve, revisa e audita texto com o mesmo gate desta página.</p>
+          <pre><code>npx skills add badmuriss/unslop</code><button type="button" class="copy" aria-label="copiar"><svg class="ic"><use href="#i-copy"/></svg></button></pre>
+        </div>
+        <div class="use-row">
+          <h3 data-i18n="use.cli.h">na linha de comando</h3>
+          <p class="muted" data-i18n="use.cli.p">o gate só precisa de python 3. o detector pede onnxruntime e tokenizers.</p>
+          <pre><code>python3 scripts/unslop_gate.py texto.md
+python3 scripts/unslop_detect.py texto.md</code><button type="button" class="copy" aria-label="copiar"><svg class="ic"><use href="#i-copy"/></svg></button></pre>
+        </div>
+        <div class="use-row">
+          <h3 data-i18n="use.code.h">no seu código</h3>
+          <p class="muted" data-i18n="use.code.p">o detector é um modelo comum do Hub, com pesos abertos.</p>
+          <pre><code>from transformers import pipeline
+clf = pipeline("text-classification", "badmuriss/unslop-detector-base", top_k=None)
+clf("cole o texto aqui")</code><button type="button" class="copy" aria-label="copiar"><svg class="ic"><use href="#i-copy"/></svg></button></pre>
+        </div>
+      </div>
+      <ul class="links">
+        <li><a href="https://huggingface.co/badmuriss/unslop-detector-base">unslop-detector-base<svg class="ic"><use href="#i-arrow"/></svg></a><span class="muted" data-i18n="links.base">125M, roda em CPU</span></li>
+        <li><a href="https://huggingface.co/badmuriss/unslop-detector-large">unslop-detector-large<svg class="ic"><use href="#i-arrow"/></svg></a><span class="muted" data-i18n="links.large">435M, mais preciso</span></li>
+        <li><a href="https://github.com/badmuriss/unslop">badmuriss/unslop<svg class="ic"><use href="#i-arrow"/></svg></a><span class="muted" data-i18n="links.repo">skill, gate e benchmark</span></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="foot wrap">
+    <span>© murilo moura</span>
+    <a href="https://muriloo.dev">muriloo.dev</a>
+  </footer>
+</body>
+</html>
