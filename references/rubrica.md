@@ -85,8 +85,8 @@ O texto soa a alguém específico, não ao texto médio da internet sobre o assu
 | 9 a 10 | Tem uma escolha que um modelo não faria: um exemplo torto, uma admissão desconfortável, uma piada que não fecha redondo. Se houver amostra de voz, o texto passaria por texto do autor num teste cego. |
 
 Como subir de 5 para 8: troque cada substantivo genérico pelo nome próprio
-correspondente. "Um cliente do varejo" vira "a Trigale". "Uma rede social" vira
-"Instagram". Se você não tem o nome, o exemplo provavelmente foi inventado e
+correspondente. "Um cliente do varejo" vira o nome real da loja, se o autor
+pode citá-la. "Uma rede social" vira "Instagram". Se você não tem o nome, o exemplo provavelmente foi inventado e
 precisa sair, ver a regra de integridade factual no SKILL.md.
 
 ---

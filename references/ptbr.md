@@ -43,7 +43,8 @@ ideias que aguentam ficar sozinhas), dois-pontos (a segunda parte explica a
 primeira), parênteses (informação lateral de verdade).
 
 Exceções legítimas, não corrija:
-- diálogo em ficção e roteiro, onde o travessão marca a fala ("— Vem cá.");
+- diálogo em ficção e roteiro, onde o travessão marca a fala e a inserção do
+  narrador ("— Vem cá — disse ela.");
 - meia-risca em intervalos numéricos ("páginas 10–15", "2024–2026");
 - citação literal de um texto que já usava travessão.
 
@@ -101,7 +102,7 @@ vez mais competitivo", "atualmente, muitas empresas".
 > Bom: Um restaurante que responde em 4 horas perde a reserva para quem responde em 4 minutos.
 
 > Ruim: Você já parou para pensar em quanto tempo sua equipe gasta com tarefas repetitivas?
-> Bom: A equipe do Trigale gastava 6 horas por semana copiando pedido de WhatsApp para planilha.
+> Bom: A equipe da padaria gastava 6 horas por semana copiando pedido de WhatsApp para planilha.
 
 ### 2.1 Definição de dicionário como primeira frase
 **Severidade: alta.** "Marketing digital é o conjunto de estratégias..." O
@@ -130,6 +131,17 @@ ordem. O leitor leu. Corte.
 
 > Ruim: Isso significa que toda empresa precisa de IA? Não necessariamente.
 > Bom: Empresa com menos de 50 conversas por dia não precisa disso.
+
+### 3.4 Frase-efeito vazia
+**Severidade: alta.** Slogan de urgência sem conteúdo: "o futuro é agora",
+"saia na frente", "não fique para trás", "o mercado não espera", "quem não se
+adapta", "a revolução já começou", "seus concorrentes já estão fazendo".
+
+Troque por uma destas quatro coisas: um dado com origem, um exemplo nomeado, um
+antes e depois, ou o mecanismo (como a coisa funciona por dentro).
+
+> Ruim: Quem não integra IA no atendimento fica para trás. O futuro é agora.
+> Bom: A pizzaria respondia em 40 minutos no pico de sexta. Com o agente, responde em 30 segundos.
 
 ---
 
@@ -233,7 +245,7 @@ indicam", "dados do mercado revelam", "segundo especialistas", "é sabido que".
 Ou nomeia a fonte, ou corta a frase. Nunca invente a fonte para preencher.
 
 > Ruim: Estudos mostram que 70% dos consumidores preferem atendimento por WhatsApp.
-> Bom: Na Trigale, 8 de cada 10 pedidos do mês passado entraram por WhatsApp.
+> Bom: Na padaria, 8 de cada 10 pedidos do mês passado entraram por WhatsApp.
 > Alternativa: [VERIFICAR: origem do dado de 70%] e, se não achar, corte.
 
 ### 5.7 Hedging empilhado
@@ -262,6 +274,16 @@ ruim: conserte ela e apague a explicação.
 começando com verbo no infinitivo, todos os parágrafos com quatro linhas. Texto
 humano é irregular. Deixe um item curto e um longo.
 
+### 5.11 Gerúndio de arremate
+**Severidade: alta.** Oração no gerúndio pendurada no fim da frase para dar
+peso de análise: ", reforçando a importância de", ", destacando o papel de",
+", evidenciando", ", consolidando", ", contribuindo para". É a versão pt-br do
+"superficial -ing analysis" do SKILL.md. A frase principal já disse o fato; o
+gerúndio só acrescenta uma interpretação genérica.
+
+> Ruim: A empresa abriu duas lojas em 2025, reforçando seu compromisso com o crescimento sustentável.
+> Bom: A empresa abriu duas lojas em 2025, uma em Curitiba e outra em Joinville.
+
 ---
 
 ## 6. Calibração de registro em pt-br
@@ -288,82 +310,48 @@ story, você passou do ponto.
 
 ---
 
-## 7. Regras da casa (contexto Outis / Murilo)
+## 7. Unicode invisível e homoglyphs
 
-Aplique esta seção quando o texto for da Outis, de qualquer marca da casa
-(Outis, Ecos, Entrelinhas, Redatio) ou quando o usuário for o Murilo. Fora
-desse contexto, é preferência de outro autor, não regra.
+**Severidade: crítica.** Caractere que ninguém digita: zero width space
+(U+200B), word joiner (U+2060), BOM no meio do texto (U+FEFF), controles bidi,
+tags Unicode e narrow no-break space (U+202F), que aparece em saída de alguns
+chats. Soft hyphen (U+00AD) e no-break space (U+00A0) ficam com severidade
+baixa: são comuns em texto humano colado de site e de PDF. Também conta letra cirílica ou grega no meio
+de palavra latina ("pаlavra" com o "а" cirílico). Isso é marca técnica, não
+estilo: remova antes de qualquer revisão. O `scripts/unslop_gate.py --clean`
+faz a remoção em texto e markdown; arquivo binário, imagem e metadado ficam com
+o skill `remove-ai-marks`.
 
-### 7.1 Nunca "pra", "pro", "pros"
-**Severidade: crítica.** Sempre "para", "para o", "para os", "para a", "para
-as". Vale inclusive em caption e story.
-
-> Ruim: Feito pra quem não tem tempo pro operacional.
-> Bom: Feito para quem não tem tempo para o operacional.
-
-Cuidado na busca e substituição: use fronteira de palavra (`\bpra\b`,
-`\bpro\b`, `\bpros\b`, sem diferenciar maiúscula). Não corrompa **produto,
-prazo, prática, praticamente, prata, praia, aprovar, próximo, propósito,
-prospect, Prospecta**, nem o nome de plano **Pro** (Starter, Pro, Business), nem
-**pró-labore**. Citação literal de cliente que falou "pra" fica como está.
-
-### 7.2 Zero hashtag em caption
-**Severidade: crítica.** Nenhuma hashtag, em nenhuma rede, em nenhum formato.
-Se o texto termina com um bloco de #, apague o bloco inteiro.
-
-### 7.3 Frase-efeito vazia banida
-**Severidade: crítica.** Lista: "quem não integra, perde", "o futuro é agora",
-"saia na frente", "não fique para trás", "o mercado não espera", "a revolução já
-começou", "quem não se adapta, morre", "seus concorrentes já estão fazendo".
-
-Substitua por substância concreta, uma destas quatro: um dado com origem, um
-exemplo nomeado, um antes e depois, ou o mecanismo (como a coisa funciona por
-dentro).
-
-> Ruim: Quem não integra IA no atendimento, perde. O futuro é agora.
-> Bom: A pizzaria respondia em 40 minutos no pico de sexta. Com o agente, responde em 30 segundos e o pedido não vaza para o concorrente.
-
-### 7.4 Zero preço em criativo
-**Severidade: crítica.** Nenhum valor, nenhum "a partir de", nenhum "R$" em
-peça de criativo. Preço vive na conversa e na proposta.
-
-### 7.5 Voz Outis: agência que faz pelo cliente
-**Severidade: alta.** A Outis não é ferramenta self-serve nem dev-tool. Nunca
-escreva como se o cliente fosse configurar, integrar, instalar ou manter
-qualquer coisa.
-
-> Ruim: Configure seu agente em minutos. Basta conectar sua conta do WhatsApp e definir os fluxos.
-> Bom: A gente monta o agente com o seu cardápio, conecta no seu WhatsApp e entrega funcionando.
-
-Banidas nessa voz: "basta", "é só", "em poucos cliques", "sem código", "faça
-você mesmo", "comece grátis", "teste gratuito", "self-service", "dashboard
-intuitivo".
-
-### 7.6 Sem travessão, reforço
-**Severidade: crítica.** A regra 1.1 vale em dobro nas marcas da casa. Nenhum
-travessão em copy, caption, proposta, landing ou e-mail.
+Remover marca invisível não prova autoria humana. Só tira a marca.
 
 ---
 
 ## 8. Varredura mecânica
 
-Antes de entregar, procure literalmente por estes padrões. São busca de texto,
-não julgamento.
+A varredura está codificada em `scripts/unslop_gate.py` (e na versão JS,
+`scripts/unslop_gate.mjs`, com as mesmas regras de `scripts/rules.json`). Se o
+ambiente roda Python, use o gate:
+
+```
+python3 scripts/unslop_gate.py texto.md
+python3 scripts/unslop_gate.py texto.md --source original.md   # liga a checagem U2
+```
+
+Sem shell, procure literalmente por estes padrões. São busca de texto, não
+julgamento.
 
 ```
 —  –
 estarei |estaremos |vou estar |vamos estar |vai estar
-\bpra\b  \bpro\b  \bpros\b
 no cenário atual|nos dias de hoje|no mundo de hoje|em um mundo cada vez mais
 vale destacar|é importante ressaltar|cabe salientar|não é novidade que
 e assim, vemos|em suma|fica claro que|o futuro é
 especialistas apontam|estudos mostram|pesquisas indicam|segundo especialistas
-não é só|não apenas|mas também|mais do que
+não é só|não apenas|mas também|mais do que|não se trata de
+, reforçando|, destacando|, evidenciando|, consolidando
 pode-se dizer|acredita-se que|faz-se necessário|foi identificado
 robusto|panorama|crucial|pivotal|impulsionar|alavancar|potencializar|mergulh
 tapeçaria|desvendar|ecossistema|sinergia|holístic|empoderar
-#
-R\$
 ```
 
 O resultado da varredura alimenta o `eval.md`. Nenhuma ocorrência de padrão

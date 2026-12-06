@@ -6,15 +6,20 @@ linha passa ou falha, e a evidência é um trecho citado ou uma contagem.
 
 ## Protocolo
 
-1. Rode as **universais** (U1 a U8) em todo texto.
-2. Rode as **pt-br** (P1 a P8) se o texto for português brasileiro. P6, P7 e P8
-   só valem no contexto Outis, marque `n/a` fora dele.
-3. Rode as de **modo escrever** (E1 a E4) só no modo ESCREVER.
-4. Alguma falhou? Revise **uma vez**, mirando só o que falhou. Rode de novo
+1. Se o ambiente roda Python, salve o texto num arquivo e rode o gate
+   determinístico: `python3 scripts/unslop_gate.py texto.md`, com
+   `--source original.md` no modo EDITAR. Ele decide sozinho U1, U3 a U7 e P1 a
+   P8, e U2 quando recebe a fonte. A saída já vem no formato do fim deste
+   arquivo. Sem shell, faça as mesmas buscas à mão.
+2. Rode as **universais** (U1 a U8) em todo texto. U8 e a parte de U2 e U3 que
+   pede julgamento são leitura sua, o gate marca `manual`.
+3. Rode as **pt-br** (P1 a P8) se o texto for português brasileiro.
+4. Rode as de **modo escrever** (E1 a E4) só no modo ESCREVER.
+5. Alguma falhou? Revise **uma vez**, mirando só o que falhou. Rode de novo
    apenas as checagens que falharam.
-5. Se ainda falhar depois dessa revisão, entregue assim mesmo e diga qual
+6. Se ainda falhar depois dessa revisão, entregue assim mesmo e diga qual
    checagem falhou e por que você deixou. Uma rodada de revisão, nunca duas.
-6. Nunca marque passa sem olhar. Checagem sem evidência conta como falha.
+7. Nunca marque passa sem olhar. Checagem sem evidência conta como falha.
 
 ---
 
@@ -51,9 +56,11 @@ Passa se: nenhum heading em Title Case, nenhum emoji em heading ou em marcador,
 e no máximo 2 itens no padrão `- **Coisa:** frase` no documento inteiro.
 
 **U6. Ritmo variado.**
-Conte as palavras de cada frase, parágrafo a parágrafo.
-Falha se: existem 3 frases seguidas com menos de 9 palavras cada, ou 4 frases
-seguidas cujo comprimento cabe numa faixa de 3 palavras.
+Conte as palavras de cada frase.
+Falha se: existem 3 frases seguidas com até 5 palavras cada no mesmo parágrafo
+(staccato), ou o texto tem 8 frases ou mais e o coeficiente de variação do
+tamanho das frases (desvio padrão sobre a média) fica abaixo de 0,30. Texto de
+IA tende a frases todas do mesmo tamanho; texto humano alterna.
 
 **U7. Zero paralelismo negativo.**
 Procure: "não é só", "não é apenas", "não se trata de", "mais do que X, é Y",
@@ -75,7 +82,8 @@ longo do texto.
 **P1. Zero travessão.**
 Procure os caracteres `—` e `–` no corpo.
 Passa se: zero ocorrências, ou as únicas ocorrências são fala de ficção
-(travessão no início da linha) ou intervalo numérico ("2024–2026").
+(linha que começa com travessão, ou travessão seguido de verbo de fala como
+"disse" e "perguntou") ou intervalo numérico ("2024–2026").
 
 **P2. Zero gerúndio de call center.**
 Procure: `estarei`, `estaremos`, `estará`, `vou estar`, `vamos estar`, `vai
@@ -103,25 +111,24 @@ tapeçaria, cenário abstrato, desvendar, explorar, abordar, ecossistema,
 sinergia, holístico, empoderar, transformador, otimizar).
 Passa se: no máximo 1 ocorrência a cada 300 palavras.
 
-**P6. Regras da casa: zero "pra", "pro", "pros".** *(só contexto Outis)*
-Procure com fronteira de palavra: `\bpra\b`, `\bpro\b`, `\bpros\b`, sem
-diferenciar maiúscula.
-Passa se: zero ocorrências fora de citação literal de terceiro.
-Verifique também que a correção não quebrou nenhuma palavra: procure "parato",
-"parazo", "parática", "paraduto", "paraspecta" e qualquer outra deformação.
+**P6. Zero Unicode invisível e zero homoglyph.**
+Procure zero width space, word joiner, BOM no meio do texto, controles bidi,
+tags Unicode, narrow no-break space e letra cirílica ou grega dentro de palavra
+latina. Lista completa em `references/ptbr.md`, seção 7.
+Passa se: zero ocorrências. ZWJ dentro de sequência de emoji é legítimo. Soft
+hyphen e no-break space aparecem em texto humano copiado da web: o gate avisa
+com severidade baixa e o `--clean` remove, mas eles não reprovam o P6.
 
-**P7. Regras da casa: zero hashtag e zero preço em criativo.** *(só contexto Outis)*
-Procure `#` em caption e `R$`, "a partir de", "por apenas" em peça de criativo.
-Passa se: nenhuma hashtag em nenhum texto de rede social, e nenhum valor em
-peça de criativo. Preço em proposta e em página de vendas continua permitido.
+**P7. Revelação no máximo uma vez.**
+Procure: "O resultado?", "A melhor parte:", "E tem mais:", "O detalhe:", "O
+segredo?", "A verdade?", "Spoiler:", "A boa notícia:".
+Passa se: no máximo 1 ocorrência no texto inteiro.
 
-**P8. Regras da casa: sem frase-efeito vazia e sem voz self-serve.** *(só contexto Outis)*
-Procure: "quem não integra, perde", "o futuro é agora", "saia na frente", "não
-fique para trás", "o mercado não espera", "quem não se adapta", "seus
-concorrentes já estão", "basta", "é só", "em poucos cliques", "sem código",
-"comece grátis", "teste gratuito".
-Passa se: zero ocorrências, e o texto descreve a Outis fazendo o trabalho, não o
-cliente configurando a ferramenta.
+**P8. Zero gerúndio de arremate.**
+Procure vírgula seguida de "reforçando", "destacando", "evidenciando",
+"ressaltando", "refletindo", "consolidando", "contribuindo para", "garantindo",
+"promovendo", "proporcionando".
+Passa se: zero ocorrências fora de citação literal.
 
 ---
 
@@ -155,12 +162,12 @@ mais coloquial que a amostra.
 
 ```
 U1 passa   U2 passa   U3 FALHA   U4 passa   U5 passa   U6 FALHA   U7 passa   U8 passa
-P1 passa   P2 passa   P3 passa   P4 passa   P5 passa   P6 n/a     P7 n/a     P8 n/a
+P1 passa   P2 passa   P3 passa   P4 passa   P5 passa   P6 passa   P7 passa   P8 passa
 E1 passa   E2 passa   E3 passa   E4 n/a
 
 U3 falhou: "70% dos consumidores" sem fonte no parágrafo 2.
-U6 falhou: 3 frases seguidas de 6, 7 e 5 palavras no fecho.
-Revisão 1 aplicada. U3 passa (número trocado pelo dado da Trigale), U6 passa.
+U6 falhou: 3 frases seguidas de 4, 3 e 5 palavras no fecho.
+Revisão 1 aplicada. U3 passa (número trocado pelo dado que o cliente deu no brief), U6 passa.
 ```
 
 Entregue o texto com essa linha de resultado. Se você não rodou o eval, você não

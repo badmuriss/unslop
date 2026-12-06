@@ -1,0 +1,564 @@
+{
+  "version": "3.0.0",
+  "notes": "Fonte única de regras do unslop_gate. Lida por unslop_gate.py e unslop_gate.mjs. Padrões usam um subconjunto comum de regex: \\b é fronteira de palavra Unicode, {L} é uma letra, {W} é letra ou dígito. Não use \\w, \\d nem placeholders dentro de classes [...].",
+  "severity_weights": {
+    "critica": 10,
+    "alta": 4,
+    "media": 2,
+    "baixa": 1
+  },
+  "rhythm": {
+    "short_sentence_words": 6,
+    "short_run": 3,
+    "low_cv": 0.3,
+    "min_sentences_for_cv": 8
+  },
+  "crutch_words_per_hit": 300,
+  "reveal_max": 1,
+  "abbreviations": [
+    "sr",
+    "sra",
+    "srs",
+    "sras",
+    "dr",
+    "dra",
+    "drs",
+    "prof",
+    "profa",
+    "p.ex",
+    "ex",
+    "pág",
+    "págs",
+    "pag",
+    "n",
+    "nº",
+    "art",
+    "cap",
+    "vol",
+    "fig",
+    "tel",
+    "av",
+    "jr",
+    "vs",
+    "aprox",
+    "obs",
+    "e.g",
+    "i.e",
+    "mr",
+    "mrs",
+    "ms",
+    "st",
+    "no",
+    "etc"
+  ],
+  "dialogue_verbs": [
+    "acrescentou",
+    "admitiu",
+    "avisou",
+    "berrou",
+    "brincou",
+    "comentou",
+    "completou",
+    "concordou",
+    "continuou",
+    "corrigiu",
+    "digo",
+    "disse",
+    "diz",
+    "dizia",
+    "emendou",
+    "exclamou",
+    "explicou",
+    "fala",
+    "falou",
+    "gritou",
+    "insistiu",
+    "interrompeu",
+    "murmurou",
+    "pediu",
+    "pergunta",
+    "perguntei",
+    "perguntou",
+    "protestou",
+    "quis",
+    "repetiu",
+    "resmungou",
+    "responde",
+    "respondeu",
+    "respondi",
+    "retrucou",
+    "riu",
+    "suspirou",
+    "sussurrou"
+  ],
+  "invisible": {
+    "critica": [
+      [
+        "200B",
+        "200B",
+        "zero width space"
+      ],
+      [
+        "200C",
+        "200C",
+        "zero width non-joiner"
+      ],
+      [
+        "200E",
+        "200F",
+        "marca de direção LRM/RLM"
+      ],
+      [
+        "2060",
+        "2064",
+        "word joiner / operador invisível"
+      ],
+      [
+        "FEFF",
+        "FEFF",
+        "BOM / zero width no-break space"
+      ],
+      [
+        "180E",
+        "180E",
+        "mongolian vowel separator"
+      ],
+      [
+        "202A",
+        "202E",
+        "controle bidi"
+      ],
+      [
+        "2066",
+        "2069",
+        "isolador bidi"
+      ],
+      [
+        "E0000",
+        "E007F",
+        "tag Unicode"
+      ],
+      [
+        "202F",
+        "202F",
+        "narrow no-break space"
+      ],
+      [
+        "E0100",
+        "E01EF",
+        "seletor de variação suplementar"
+      ]
+    ],
+    "baixa": [
+      [
+        "00A0",
+        "00A0",
+        "no-break space"
+      ]
+    ],
+    "baixa_remove": [
+      [
+        "00AD",
+        "00AD",
+        "soft hyphen"
+      ]
+    ],
+    "zwj": "200D"
+  },
+  "emoji_ranges": [
+    [
+      "2600",
+      "27BF"
+    ],
+    [
+      "2B00",
+      "2BFF"
+    ],
+    [
+      "1F000",
+      "1FAFF"
+    ]
+  ],
+  "homoglyphs": {
+    "0430": "a",
+    "0435": "e",
+    "043E": "o",
+    "0440": "p",
+    "0441": "c",
+    "0445": "x",
+    "0443": "y",
+    "0456": "i",
+    "0458": "j",
+    "0455": "s",
+    "0501": "d",
+    "0410": "A",
+    "0412": "B",
+    "0415": "E",
+    "041A": "K",
+    "041C": "M",
+    "041D": "H",
+    "041E": "O",
+    "0420": "P",
+    "0421": "C",
+    "0422": "T",
+    "0425": "X",
+    "03BF": "o",
+    "03B1": "a",
+    "03BD": "v",
+    "03C1": "p",
+    "0391": "A",
+    "0392": "B",
+    "0395": "E",
+    "0396": "Z",
+    "0397": "H",
+    "0399": "I",
+    "039A": "K",
+    "039C": "M",
+    "039D": "N",
+    "039F": "O",
+    "03A1": "P",
+    "03A4": "T",
+    "03A5": "Y",
+    "03A7": "X"
+  },
+  "triad_suffixes": {
+    "pt": [
+      "vel",
+      "veis",
+      "ivo",
+      "iva",
+      "ivos",
+      "ivas",
+      "oso",
+      "osa",
+      "osos",
+      "osas"
+    ],
+    "en": [
+      "ive",
+      "able",
+      "ible",
+      "ful",
+      "ous"
+    ]
+  },
+  "triad_words": {
+    "pt": [
+      "simples",
+      "leve",
+      "leves",
+      "moderno",
+      "moderna",
+      "modernos",
+      "modernas",
+      "seguro",
+      "segura",
+      "seguros",
+      "seguras",
+      "claro",
+      "clara",
+      "direto",
+      "direta",
+      "fácil",
+      "fáceis",
+      "ágil",
+      "ágeis",
+      "completo",
+      "completa",
+      "único",
+      "única",
+      "novo",
+      "nova",
+      "limpo",
+      "limpa",
+      "forte",
+      "fortes",
+      "barato",
+      "barata",
+      "bonito",
+      "bonita",
+      "rápido",
+      "rápida",
+      "eficiente",
+      "eficientes",
+      "inteligente",
+      "inteligentes",
+      "elegante",
+      "elegantes",
+      "relevante",
+      "relevantes",
+      "importante",
+      "importantes",
+      "interessante",
+      "interessantes",
+      "impressionante",
+      "consistente",
+      "transparente",
+      "abrangente",
+      "envolvente",
+      "marcante",
+      "brilhante",
+      "constante",
+      "potente",
+      "coerente",
+      "excelente",
+      "excelentes",
+      "robusto",
+      "robusta",
+      "robustos",
+      "robustas",
+      "escalável",
+      "personalizado",
+      "personalizada",
+      "acessível",
+      "prático",
+      "prática",
+      "econômico",
+      "econômica",
+      "sustentável"
+    ],
+    "en": [
+      "fast",
+      "simple",
+      "secure",
+      "clean",
+      "modern",
+      "smart",
+      "easy",
+      "robust",
+      "scalable",
+      "powerful",
+      "seamless",
+      "intuitive",
+      "efficient",
+      "reliable",
+      "flexible"
+    ]
+  },
+  "rules": [
+    {
+      "id": "chat_opener",
+      "check": "U1",
+      "lang": "any",
+      "severity": "critica",
+      "scope": "first_sentence",
+      "pattern": "^\\s*(?:(?:claro|com certeza|certamente)!|(?:ótima|excelente|boa) pergunta|(?:of course|certainly|absolutely)[!,]|great question)",
+      "message": "Abertura de chatbot.",
+      "fix": "Comece pelo conteúdo."
+    },
+    {
+      "id": "chat_here_is",
+      "check": "U1",
+      "lang": "any",
+      "severity": "critica",
+      "scope": "first_sentence",
+      "pattern": "^\\s*(?:aqui (?:está|estão) (?:o|a|os|as|um|uma|seu|sua) (?:texto|versão|post|artigo|rascunho|resumo|lista|sugestão|sugestões|revisão|legenda|e-mail)|here (?:is|are) (?:the|a|an|your) (?:revised|rewritten|updated|improved|draft|version|text|post|article))\\b",
+      "message": "Apresentação de chatbot (\"Aqui está...\").",
+      "fix": "Entregue o texto sem anunciar."
+    },
+    {
+      "id": "chat_artifact",
+      "check": "U1",
+      "lang": "any",
+      "severity": "critica",
+      "scope": "all",
+      "pattern": "\\b(?:espero que (?:isso |este texto |essas dicas |este conteúdo )?(?:ajude|tenha ajudado|seja útil)|posso ajudar (?:com|em) (?:mais )?(?:algo|alguma coisa)|se (?:precisar|quiser) de mais (?:alguma coisa|ajuda|informações|detalhes)|fico à disposição|ótima pergunta|excelente pergunta|como (?:um|uma) (?:ia|inteligência artificial|modelo de linguagem)|até (?:a data d[oe] )?meu (?:último )?(?:treinamento|corte de conhecimento)|não tenho acesso a informações em tempo real|i hope this helps|would you like me to|as of my (?:last|latest) (?:update|knowledge)|as an ai\\b|let me know if you(?:'d| would)? like|feel free to ask)",
+      "message": "Artefato de conversa de chatbot.",
+      "fix": "Apague."
+    },
+    {
+      "id": "vague_attribution",
+      "check": "U3",
+      "lang": "any",
+      "severity": "alta",
+      "scope": "all",
+      "pattern": "\\b(?:(?:especialistas|analistas|estudiosos|pesquisadores|cientistas) (?:apontam|afirmam|dizem|alertam|indicam|concordam|acreditam|recomendam|sugerem)|(?:estudos|pesquisas|levantamentos|dados) (?:recentes )?(?:mostram|apontam|indicam|revelam|sugerem|comprovam)|segundo (?:especialistas|estudos|pesquisas)|de acordo com (?:especialistas|estudos|pesquisas)|é sabido que|dados do mercado|há quem diga|(?:experts|studies|research|observers|analysts) (?:say|show|shows|suggest|suggests|argue|indicate|have cited)|industry reports)\\b",
+      "message": "Atribuição vaga.",
+      "fix": "Nomeie a fonte ou corte a frase."
+    },
+    {
+      "id": "neg_parallel",
+      "check": "U7",
+      "lang": "pt",
+      "severity": "alta",
+      "scope": "all",
+      "pattern": "\\b(?:não (?:é|são|foi|era|será) (?:só|apenas|somente|simplesmente|mais um|mais uma)\\b|não se trata (?:só |apenas |somente )?de\\b|não (?:apenas|somente|só)\\b[^.!?]{0,120}?\\bmas (?:também|sim)\\b|mais do que (?:um|uma|uns|umas|apenas|só|simplesmente)\\b[^.!?]{0,80}?,\\s*(?:é|são)\\b|(?:isso )?não é sobre\\b[^.!?]{0,60}?\\bé sobre\\b|não é (?:um|uma) [^.!?,]{1,40}?, (?:é|e sim) (?:um|uma)\\b)",
+      "message": "Paralelismo negativo.",
+      "fix": "Diga a coisa uma vez."
+    },
+    {
+      "id": "neg_parallel_en",
+      "check": "U7",
+      "lang": "en",
+      "severity": "alta",
+      "scope": "all",
+      "pattern": "\\b(?:it'?s not (?:just|only|merely)\\b|isn'?t (?:just|only|merely)\\b|not only\\b[^.!?]{0,120}?\\bbut (?:also)?\\b|more than (?:just )?(?:a|an)\\b[^.!?]{0,60}?, it'?s\\b|it'?s not about\\b[^.!?]{0,60}?\\bit'?s about\\b)",
+      "message": "Negative parallelism.",
+      "fix": "Say it once."
+    },
+    {
+      "id": "callcenter_gerund",
+      "check": "P2",
+      "lang": "pt",
+      "severity": "critica",
+      "scope": "all",
+      "pattern": "\\b(?:estarei|estaremos|estará|estarão|vou estar|vamos estar|vai estar|vão estar|irei estar|iremos estar|irá estar)\\s+{L}+(?:ando|endo|indo|ondo)\\b",
+      "message": "Gerúndio de call center.",
+      "fix": "Futuro simples ou presente: \"envio\", \"acompanho\"."
+    },
+    {
+      "id": "ceremonial_opening",
+      "check": "P3",
+      "lang": "pt",
+      "severity": "alta",
+      "scope": "first_sentences",
+      "pattern": "\\b(?:no cenário atual|nos dias de hoje|no mundo de hoje|no mundo atual|em um mundo cada vez mais|num mundo cada vez mais|vale destacar|vale ressaltar|é importante ressaltar|é importante destacar|cabe salientar|não é novidade que|não é segredo que|é inegável que|com o avanço da tecnologia|com o avanço das tecnologias|você já parou para pensar|em um mercado cada vez mais|atualmente, muitas empresas|desde os primórdios|ao longo da história|você sabia que|na era digital)\\b",
+      "message": "Abertura cerimonial.",
+      "fix": "Corte a frase e comece no fato."
+    },
+    {
+      "id": "dictionary_opening",
+      "check": "P3",
+      "lang": "pt",
+      "severity": "alta",
+      "scope": "first_sentence",
+      "pattern": "^\\s*(?:(?:o|a|os|as)\\s+)?{L}+(?:\\s+{L}+){0,4}\\s+(?:é|são|consiste em|consistem em|refere-se a|pode ser definid[oa] como)\\s+(?:o|a|um|uma)\\s+(?:conjunto|processo|prática|termo|forma|área|campo|ramo|disciplina|técnica|método|estratégia|ferramenta|tecnologia|abordagem|modelo)\\b",
+      "message": "Definição de dicionário na primeira frase.",
+      "fix": "Comece pelo caso, pelo número ou pela afirmação."
+    },
+    {
+      "id": "generic_closing",
+      "check": "P4",
+      "lang": "pt",
+      "severity": "alta",
+      "scope": "last_sentence",
+      "pattern": "^\\s*(?:e assim|em suma|em resumo|resumindo|concluindo|em conclusão|portanto, fica claro|dessa forma, fica claro|pense nisso|fica a dica|fica claro que)\\b",
+      "message": "Fecho genérico.",
+      "fix": "Termine no fato mais concreto e pare."
+    },
+    {
+      "id": "empty_cliche",
+      "check": null,
+      "lang": "pt",
+      "severity": "alta",
+      "scope": "all",
+      "pattern": "\\b(?:o futuro é promissor|o futuro (?:pertence|é de) (?:a )?quem|as possibilidades são infinitas|agora é com você|o céu é o limite|o futuro já chegou|o futuro é agora|(?:não )?fi(?:que|ca|car|cará) para trás|saia na frente|sair na frente|o mercado não espera|quem não se adapta|a revolução já começou|seus concorrentes já estão)\\b",
+      "message": "Frase-efeito vazia.",
+      "fix": "Troque por um dado com origem, um exemplo nomeado, um antes e depois ou o mecanismo."
+    },
+    {
+      "id": "crutch",
+      "check": "P5",
+      "lang": "pt",
+      "severity": "media",
+      "scope": "all",
+      "counted": true,
+      "pattern": "\\b(?:robust[oa]s?|panoramas?|cruciais|crucial|fundamentais|fundamental|essenciais|essencial|imprescindíve(?:l|is)|pivota(?:l|is)|impulsion{L}*|alavanc{L}*|potencializ{L}*|turbin{L}*|mergulh{L}*|tapeçaria|mosaico|cenários?|desvend{L}*|desmistific{L}*|explor(?:ar|amos|aremos|ando|e|em)|abord(?:ar|amos|aremos|ando|a|am|agem|agens)|endereç{L}*|jornadas?|ecossistemas?|sinergias?|holístic{L}*|empoder{L}*|revolucion{L}*|transformador{L}*|inovador{L}*|otimiz{L}*|maximiz{L}*|significativ{L}*|considerável|consideráveis|expressiv{L}*|dinâmic{L}*|versáti(?:l|eis)|poderos{L}*|incríve(?:l|is)|aprofund{L}*|soluç(?:ão|ões) (?:completa|ideal|completas|ideais)|elevar a outro patamar|no final do dia|mover a agulha|divisor de águas|entregar valor|dobrar a aposta|seja você um|vale destacar|vale ressaltar|é importante ressaltar|é importante destacar|cabe salientar|vale lembrar que)\\b",
+      "message": "Vocabulário-muleta.",
+      "fix": "Troque pelo número, pelo nome ou pelo verbo específico, ou corte."
+    },
+    {
+      "id": "reveal_colon",
+      "check": "P7",
+      "lang": "pt",
+      "severity": "media",
+      "scope": "all",
+      "counted": true,
+      "pattern": "\\b(?:o resultado|a melhor parte|o melhor|o detalhe|o segredo|a verdade|o pulo do gato|moral da história|spoiler|e tem mais|a boa notícia|a má notícia|o que mudou|a sacada|o truque|a diferença)\\s*[?:]",
+      "message": "Dois-pontos ou pergunta de revelação.",
+      "fix": "Uma vez é ritmo, duas é tique: afirme direto."
+    },
+    {
+      "id": "gerund_tail",
+      "check": "P8",
+      "lang": "pt",
+      "severity": "alta",
+      "scope": "all",
+      "pattern": ",\\s+(?:destacando|reforçando|evidenciando|ressaltando|refletindo|simbolizando|consolidando|demonstrando|sublinhando|enfatizando|contribuindo para|marcando|garantindo|promovendo|proporcionando|fortalecendo)\\b",
+      "message": "Gerúndio de arremate (análise rasa no fim da frase).",
+      "fix": "Corte a oração ou transforme em afirmação com sujeito."
+    },
+    {
+      "id": "gerund_tail_en",
+      "check": null,
+      "lang": "en",
+      "severity": "media",
+      "scope": "all",
+      "pattern": ",\\s+(?:highlighting|underscoring|reflecting|symbolizing|showcasing|emphasizing|contributing to|fostering|ensuring)\\b",
+      "message": "Superficial -ing analysis.",
+      "fix": "Cut it or make a real claim."
+    },
+    {
+      "id": "en_ai_vocab",
+      "check": null,
+      "lang": "en",
+      "severity": "media",
+      "scope": "all",
+      "counted": true,
+      "pattern": "\\b(?:delve{L}*|delving|tapestry|testament|underscor{L}*|showcas{L}*|pivotal|crucial|intricate|interplay|foster{L}*|garner{L}*|vibrant|landscape|seamless{L}*|leverag{L}*|realm|multifaceted|nuanced|holistic|synerg{L}*|robust|game-changer|navigat(?:e|ing) the)\\b",
+      "message": "AI vocabulary.",
+      "fix": "Plain word, number or name."
+    },
+    {
+      "id": "inflated",
+      "check": null,
+      "lang": "pt",
+      "severity": "media",
+      "scope": "all",
+      "pattern": "\\b(?:marco (?:importante|fundamental|histórico)|um testemunho d[eoa]|desempenha(?:m)? um papel (?:crucial|fundamental|essencial|importante|vital|central)|em constante evolução|um novo capítulo|abre(?:m)? caminho para|deixa(?:m)? sua marca|um verdadeiro|uma verdadeira)\\b",
+      "message": "Importância inflada.",
+      "fix": "Diga o fato simples."
+    },
+    {
+      "id": "copula_avoidance",
+      "check": null,
+      "lang": "pt",
+      "severity": "baixa",
+      "scope": "all",
+      "pattern": "\\b(?:serve(?:m)? como|atua(?:m)? como|se configura(?:m)? como|se posiciona(?:m)? como|se destaca(?:m)? como|se consolida(?:m)? como|se apresenta(?:m)? como)\\b",
+      "message": "Evasão de cópula (\"serve como\" no lugar de \"é\").",
+      "fix": "Use \"é\", \"são\", \"tem\"."
+    },
+    {
+      "id": "hedge",
+      "check": null,
+      "lang": "pt",
+      "severity": "media",
+      "scope": "sentence_count",
+      "min_per_sentence": 2,
+      "pattern": "\\b(?:pode-se dizer|de certa forma|talvez|possivelmente|potencialmente|em alguns casos|de alguma forma|até certo ponto|provavelmente|aparentemente|em certa medida|é possível que)\\b",
+      "message": "Ressalva empilhada.",
+      "fix": "Uma ressalva por afirmação, com o motivo."
+    },
+    {
+      "id": "bureaucratic_passive",
+      "check": null,
+      "lang": "pt",
+      "severity": "media",
+      "scope": "all",
+      "pattern": "\\b(?:foi identificad[oa]|foram identificad[oa]s|acredita-se que|é possível afirmar|faz-se necessário|pode-se observar|nota-se que|observa-se que|verifica-se que|constata-se que)\\b",
+      "message": "Voz passiva burocrática.",
+      "fix": "Diga quem fez."
+    },
+    {
+      "id": "redundant_explainer",
+      "check": null,
+      "lang": "pt",
+      "severity": "baixa",
+      "scope": "all",
+      "pattern": "\\b(?:ou seja|em outras palavras|isso significa que|dito de outra forma|isto é,)",
+      "message": "Explicação redundante.",
+      "fix": "Conserte a frase anterior e apague a explicação."
+    },
+    {
+      "id": "corporate_translation",
+      "check": null,
+      "lang": "pt",
+      "severity": "media",
+      "scope": "all",
+      "pattern": "\\b(?:estamos falando de|dar um passo atrás|faz total sentido)\\b",
+      "message": "Tradução literal de inglês corporativo.",
+      "fix": "Diga em português direto."
+    }
+  ]
+}

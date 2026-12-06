@@ -1,8 +1,8 @@
 ---
 name: unslop
-description: "Sistema de escrita em 5 modos (WRITE, EDIT, DETECT, SCORE, CLEAN), com camada pt-br e roteamento de limpeza de marcas em prosa. Use para escrever, revisar, humanizar, detectar marcas de IA, avaliar texto ou pedir limpeza de conteúdo próprio. Para imagens, documentos e metadados, use remove-ai-marks."
+description: "Sistema de escrita em 5 modos (WRITE, EDIT, DETECT, SCORE, CLEAN), com camada pt-br e gate determinístico (scripts/unslop_gate.py). Use para escrever, revisar, humanizar, detectar marcas de IA, avaliar texto ou limpar Unicode invisível de conteúdo próprio. Para imagens, documentos e metadados, use remove-ai-marks."
 metadata:
-  version: 2.1.0
+  version: 3.0.0
 allowed-tools:
   - Read
   - Write
@@ -23,11 +23,14 @@ running a state-of-the-art surface rewriter over AI text dropped narrative
 detection by only **1.6 points**. The tell is not in the words. It is in the
 choices underneath them.
 
-Three layers, loaded as needed:
+Three layers, loaded as needed, plus a deterministic gate that checks the
+mechanical part of all three:
 
 - **Surface** (from [Wikipedia: Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing)): vocabulary, punctuation, formatting, chatbot artifacts. In this file.
 - **Narrative / discourse** (from StoryScope): what the text over-explains, how tidy it is, whether it names the real world. In this file.
 - **pt-br**: the Brazilian Portuguese tell list, which the English list does not cover. In `references/ptbr.md`, loaded on demand.
+- **Gate**: `scripts/unslop_gate.py` (Python, stdlib only) and `scripts/unslop_gate.mjs` (Node and browser), both reading `scripts/rules.json`. It runs the mechanical checks of `eval.md`, reports stylometry (sentence-length burstiness, dash count, crutch density) and finds invisible Unicode. For Portuguese it also gives an AI-style score from 0 to 1 per text and per paragraph (`ai` in `--json`), a linear model in `scripts/ai_model.json` trained to agree with three of the most downloaded AI-text detectors on Hugging Face. Use it whenever the host can run a shell; read the lists by hand when it cannot.
+- **Detector (optional)**: `scripts/unslop_detect.py` runs a fine-tuned neural detector locally, per text and per paragraph. It needs `onnxruntime` and `tokenizers`; when they are missing it exits with code 3 and you carry on with the gate.
 
 Pick one mode before acting. If the request is ambiguous because essential information is missing, ask a concise clarifying question. Use AskUserQuestion when the host provides it; otherwise ask normally. Do not require that specific tool or ask questions already answered by the user.
 
@@ -86,10 +89,18 @@ no sample, say once that output will use the register defaults, and continue.
 Never block on this.
 
 **3. Mandatory self-eval.** After producing any text (WRITE or EDIT), read
-`eval.md` and run it against **your own output**, line by line. If any check
-fails, revise once, re-run only the failed checks, and deliver. If something
-still fails after that one revision, deliver anyway and state which check failed
-and why you left it. One revision loop, never two.
+`eval.md` and run it against **your own output**, line by line. When a shell is
+available, write the output to a file and run
+`python3 scripts/unslop_gate.py out.md` (add `--source original.md` in EDIT) from
+the skill directory; its verdict on the mechanical checks is final, and you
+judge only the checks it marks `manual`. For Portuguese, also read the `ai`
+block of `--json`: when the band is `alta` or `média`, the paragraphs with the
+highest `score` are where the revision goes first (concrete detail, specific
+verbs, uneven rhythm, the writer's own position). Never add a fact to move the
+score, and never treat a low score as proof of human authorship. If any check
+fails, revise once, re-run only the failed checks, and deliver. If something still fails after that one
+revision, deliver anyway and state which check failed and why you left it. One
+revision loop, never two.
 
 ## Mode playbooks
 
@@ -126,17 +137,24 @@ than the one you spent effort on, use it.
 Read-only. Never edit the file, never propose a rewrite unless asked after.
 
 The rule that makes this mode useful: **name the pattern and quote the
-evidence**. "This feels like AI" is worthless. One row per finding:
+evidence**. "This feels like AI" is worthless. If a shell is available, start
+with `python3 scripts/unslop_gate.py file.md --json` and turn its findings into
+rows, then add the narrative-layer findings only a reader can make. Report the
+AI-style score and band from the `ai` block, plus the two highest-scoring
+paragraphs by line. If `python3 scripts/unslop_detect.py file.md` runs, add its
+score as a second opinion. One row per finding:
 
 | # | Line | Pattern | Excerpt | Severity |
 |---|------|---------|---------|----------|
-| 1 | 14 | Travessão as splice (pt-br #1) | "a entrega — que já estava atrasada — foi" | crítica |
+| 1 | 14 | Travessão as splice (pt-br #1) | `"a entrega — que já estava atrasada — foi"` | crítica |
 | 2 | 27 | Vague attribution | "especialistas apontam que" | alta |
 
 Close with a verdict of `AI-generated / AI-assisted / probably human` plus the
-one finding that drove it. If you find nothing on any list, say the text is
-clean. Do not manufacture findings to fill the table, and do not use word
-frequency alone as evidence.
+one finding that drove it. A score alone never decides the verdict: it can
+support a finding, not replace one. If you find nothing on any list, say the
+text is clean. Do not manufacture findings to fill the table, and do not use word
+frequency alone as evidence. A clean gate result means the mechanical tells are
+absent, nothing more: it is not proof of human authorship.
 
 ### SCORE
 
@@ -149,8 +167,9 @@ verdict, and the single highest-leverage fix. No rewriting unless asked.
 Classify the request before acting:
 
 - For prose that merely sounds generated, use `EDIT` and report it as a stylistic rewrite.
-- For invisible Unicode, C2PA, EXIF/XMP, images, PDFs, office documents, HTML, SVG, or container metadata, load `remove-ai-marks` and follow its inspect, clean, verify workflow.
-- When both apply, run `remove-ai-marks` first and `EDIT` second.
+- For invisible Unicode and homoglyphs in plain text or markdown, run `python3 scripts/unslop_gate.py file.md` to list them, then `--clean` to write a cleaned copy, then run the gate again to verify P6 passes.
+- For C2PA, EXIF/XMP, images, PDFs, office documents, HTML, SVG, or container metadata, load `remove-ai-marks` and follow its inspect, clean, verify workflow.
+- When cleanup and rewriting both apply, clean first and run `EDIT` second.
 
 Report deterministic removal separately from best-effort rewriting. Never claim either proves human authorship. Operate only on content the user owns or is authorized to modify.
 
@@ -299,11 +318,19 @@ not. The pt-br version of this calibration is in `references/ptbr.md`.
 
 ## File map (load on demand)
 
+Paths are relative to this skill's directory.
+
 | File | Load when |
 |------|-----------|
-| `references/ptbr.md` | the text is Brazilian Portuguese. Mandatory, every mode. Includes the Outis house rules. |
+| `references/ptbr.md` | the text is Brazilian Portuguese. Mandatory, every mode. |
 | `references/rubrica.md` | modes WRITE and SCORE. Optional in EDIT when the user asks how good it is. |
 | `eval.md` | after every WRITE or EDIT, before delivering. Always. |
+| `scripts/unslop_gate.py` | run it (do not read it) for eval, DETECT and CLEAN whenever a shell is available. It loads `scripts/ai_model.json` on its own. |
+| `scripts/unslop_detect.py` | optional, in DETECT or when the user asks for a detector score. Run it, do not read it. |
+
+If the user keeps a personal or house style guide (banned words, brand voice,
+spelling preferences), they will point you to it. Apply it on top of these files
+as that author's preference, and never write it into this skill.
 
 Do not paraphrase these files from memory. Read them.
 
@@ -312,6 +339,7 @@ Do not paraphrase these files from memory. Read them.
 - **Surface layer**: [Wikipedia: Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing), maintained by WikiProject AI Cleanup, built from thousands of observed instances. CC BY-SA, a derivative carries the same license and attribution.
 - **Narrative layer**: Russell, Rajendhran, Pham, Iyyer & Wieting, *StoryScope: Investigating Idiosyncrasies in AI Fiction*, arXiv:2604.03136. Code and data: https://github.com/jenna-russell/storyscope
 - **Mechanics in v2** (rubric with a cut line, detect mode that names the pattern, a separate eval the skill runs on its own output, voice calibration with factual integrity): see the credits in `README.md`.
+- **v3**: the deterministic gate in `scripts/`, with Python and JS versions kept identical by a parity test in `tests/`.
 
 Core insight tying the layers together: LLMs converge on the statistically
 most-likely choice at every level. Wikipedia catches that at the word,
